@@ -1,202 +1,140 @@
-<img alt="Mobile Development Roadmap" src="MobileDevelopment-Logo.png">
+<p align="center">
+  <img alt="Mobile Development Roadmap" src="MobileDevelopment-Logo.png" width="320">
+</p>
 
-# 🚀 Mobile Development Roadmap
+<h1 align="center">🚀 Mobile Development Roadmap</h1>
 
-[![Languages](https://skillicons.dev/icons?i=kotlin,swift,js,dart,java,firebase,supabase,aws,gcp,azure)](https://skillicons.dev)
+<p align="center">
+  A practical, up-to-date guide to becoming a mobile engineer with Kotlin, Swift, Kotlin Multiplatform, React Native, .NET MAUI and Flutter.
+</p>
+
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=kotlin,swift,js,ts,react,cs,dotnet,dart,flutter,androidstudio,firebase,supabase,github" alt="Tech stack icons">
+  </a>
+</p>
 
 ---
 
-### 📑 Table of Contents
+## 📑 Table of Contents
 
-- [Introduction](#-introduction)
+- [How to Use This Roadmap](#-how-to-use-this-roadmap)
 - [Core Stack](#-core-stack)
+- [Foundations](#-foundations)
 - [Android Development](#-android-development)
 - [iOS Development](#-ios-development)
 - [Cross-Platform](#-cross-platform)
-- [Portfolio](#-portfolio)
-- [Software Engineering](#-software-engineering)
-- [Version Control](#version-control)
-- [Cloud Computing](#cloud-computing)
+- [AI for Mobile](#-ai-for-mobile)
+- [Version Control](#-version-control)
+- [Cloud and Backend](#-cloud-and-backend)
+- [Projects and Portfolio](#-projects-and-portfolio)
+- [Contributing](#-contributing)
 
 ---
 
-### 💡 Introduction
+## 🧭 How to Use This Roadmap
 
-Your complete guide to mastering Mobile Development with Kotlin, Flutter, and Swift.
+This is an open-source roadmap for people who want to build real mobile apps, from first install to Play Store and App Store releases. It covers:
 
-Welcome to Mobile Development Roadmap — an open-source project built to help you understand the art and science of
-mobile Development.
-Whether you’re starting your journey or expanding your expertise, this roadmap guides you through every step of creating
-powerful, modern apps for Android and iOS.
+- 📱 Structured paths for **Android**, **iOS** and **cross-platform** (KMP, React Native, .NET MAUI, Flutter)
+- 🧠 Architecture, testing and clean-code practices for mobile apps
+- 🧩 The libraries, frameworks and tools used in modern production apps
+- ☁️ Backend, CI/CD, testing, security and release workflows
+- 🛠️ Project ideas that turn what you learn into a portfolio
 
-Here you’ll explore:
+**Suggested path**
 
-📱 Structured paths for Android, iOS, and Cross-Platform development
+```mermaid
+flowchart LR
+    A[Foundations] --> B{Pick a track}
+    B --> C[Android: Kotlin + Compose]
+    B --> D[iOS: Swift + SwiftUI]
+    B --> E[Cross-platform: KMP, React Native, MAUI, Flutter]
+    C --> F[Architecture, Data, Networking]
+    D --> F
+    E --> F
+    F --> G[Testing, CI/CD, Release]
+    G --> H[Portfolio and Open Source]
+```
 
-🧠 Core principles of software engineering applied to mobile apps
+**Tips**
 
-🧩 Key technologies, frameworks, and tools you’ll actually use
-
-☁️ Cloud, DevOps, testing, and deployment workflows
-
-💡 Real-world practices to help you think like a mobile engineer
+- Pick **one** track first and ship a small app before starting another.
+- Every section has a **Goal**. If you can do the goal, move on. You don't need to memorize every bullet.
+- Items marked *(legacy)* still exist in many codebases and job descriptions. Learn them after the modern approach, mainly to read and maintain old code.
+- Items marked *(optional)* are useful but not required to get hired or ship.
+- Prefer **official documentation** over random tutorials. Each track lists its best starting points.
 
 ---
 
-### ✨ Core Stack
+## ✨ Core Stack
 
-| Platform           | Language | UI Framework    |
-|--------------------|----------|-----------------|
-| **Android**        | Kotlin   | Jetpack Compose |
-| **iOS**            | Swift    | SwiftUI         |
-| **Cross-Platform** | Dart     | Flutter         |
+| Platform           | Language                | UI Framework                      | Official Start Here |
+|--------------------|-------------------------|-----------------------------------|---------------------|
+| **Android**        | Kotlin                  | Jetpack Compose                   | [developer.android.com/courses](https://developer.android.com/courses) |
+| **iOS**            | Swift                   | SwiftUI                           | [developer.apple.com/tutorials/swiftui](https://developer.apple.com/tutorials/swiftui) |
+| **Cross-Platform** | Kotlin                  | Kotlin Multiplatform + Compose MP | [kotlinlang.org/docs/multiplatform](https://kotlinlang.org/docs/multiplatform.html) |
+| **Cross-Platform** | JavaScript / TypeScript | React Native (Expo)               | [reactnative.dev](https://reactnative.dev) |
+| **Cross-Platform** | C#                      | .NET MAUI                         | [learn.microsoft.com/dotnet/maui](https://learn.microsoft.com/dotnet/maui/) |
+| **Cross-Platform** | Dart                    | Flutter                           | [docs.flutter.dev](https://docs.flutter.dev) |
+
+---
+
+## 🧱 Foundations
+
+Goal: Learn the skills every mobile developer needs, regardless of platform.
+
+* **Programming basics**: variables, control flow, functions, OOP, error handling
+* **Data structures and algorithms**: arrays, lists, maps, sets, stacks, queues, trees, sorting, searching, Big-O
+* **How the internet works**: HTTP/HTTPS, DNS, REST, JSON, status codes, authentication basics
+* **Command line basics**: navigating folders, running tools, reading logs
+* **Git and GitHub**: see [Version Control](#-version-control)
+* **UI/UX basics**: layout, typography, color, spacing, accessibility, platform design guidelines (Material Design, Apple HIG)
+* **English for documentation**: most official docs and libraries are in English
 
 ---
 
 ## 🤖 Android Development
 
-### 0) ⚙️ System & Tooling Setup
+### 0) ⚙️ System and Tooling Setup
 
-Goal: A fast. stable dev environment.
+Goal: A fast, stable dev environment.
 
-* Operating System :
-    * Linux (Ubuntu)
-    * macOS
-    * Windows
-* IDE :
-    * Android Studio
-    * JDK
-    * SDK/AVD
-* Package Managers :
-    * Gradle (Kotlin DSL)
-    * SDKMAN!
-    * Homebrew (macOS)
-* Device :
-    * Real Android phone for testing
+* **IDE**: Android Studio (includes a bundled JDK, SDK Manager and emulator)
+* **Build system**: Gradle with Kotlin DSL and **version catalogs** (`libs.versions.toml`)
+* **Devices**: Android Emulator (AVD) plus at least one real device for testing
+* **Helpers**: SDKMAN! (JDK management), Homebrew (macOS)
+* **Learn**: Logcat, Layout Inspector, device file explorer, `adb` basics
 
 ---
 
 ### 1) 🌌 Kotlin Programming Language
 
-Goal: Readable, idiomatic Kotlin.
+Goal: Write readable, idiomatic Kotlin.
 
-* Basics :
-    * Data Types
-    * Variables
-    * Operators
-* Collections :
-    * Array
-    * List
-    * Map
-    * Set
-    * Tree Map
-* Control Flow :
-    * If
-    * For
-    * While
-    * When
-    * Break/Continue
-* Data + Exception Handling :
-    * Null Safety
-    * Try Catch
-* Functions :
-    * Defining Function
-    * Lambda Expression
-    * Extension Function
-    * Infix Function
-    * Default Parameter Values
-    * Named Arguments
-* Object Oriented Programming :
-    * Classes + Objects
-    * Constructor
-    * Inheritance
-    * Visibility Modifiers
-    * Package Definition
-    * Data Class
-    * Abstract Class
-    * Enum Class
-    * Sealed Class
-    * Interface
-    * Nested + Inner Class
-* Type System :
-    * Safe Casts
-    * Smart Casts
-    * Type Checks
-* Advanced Features :
-    * Generics
-    * Operator Overloading
+* **Basics**: data types, variables (`val`/`var`), operators, string templates
+* **Collections**: Array, List, Set, Map, TreeMap, Sequences
+* **Control flow**: `if`, `when`, `for`, `while`, `break`/`continue`, ranges
+* **Null safety and errors**: nullable types, safe call, Elvis operator, `try`/`catch`, `Result`
+* **Functions**: lambdas, higher-order functions, extension functions, infix functions, default parameters, named arguments, scope functions (`let`, `apply`, `run`, `also`, `with`)
+* **OOP**: classes and objects, constructors, inheritance, visibility modifiers, packages, `data class`, `abstract class`, `enum class`, `sealed class`/`sealed interface`, `interface`, `object`/`companion object`, nested and inner classes
+* **Type system**: smart casts, safe casts, type checks, generics (variance, `reified`)
+* **Advanced**: delegation (`by`), property delegates, operator overloading, `inline`/`value` classes, DSLs
 
 ---
 
-### 2) 🤖 Android Fundamentals
+### 2) 🧩 Android Fundamentals
 
-Goal: Understand the platform lifecycle & app structure.
+Goal: Understand the platform lifecycle and app structure.
 
-* App Components :
-    * Activity
-    * Fragment
-        * Fragment Lifecycle
-        * Fragment Manager
-    * Foreground Services
-    * Broadcast Receiver
-    * Content Provider
-    * Uri
-    * Resource Qualifiers
-* App Manifest
-* Permissions
-* Resources
-* Intents (Explicit/Implicit)
-* Pending Intents
-* Deep Links
-* App LifeCycle
-* Process Death
-* Saved State (ViewModel + SavedStateHandle)
-* Static User Interface
-    * View
-        * Button, ImageView, TextView, EditText etc
-    * ViewGroup
-        * LinearLayout, RelativeLayout, FrameLayout, ConstraintLayout
-* Dynamic User Interface
-    * RecyclerView
-    * ViewPager
-    * Spinner
-* CustomView
-    * Canvas
-    * Bitmap
-    * Paint
-* UI Resources
-    * Drawables
-    * String
-    * Styles
-* Support User Interface
-    * ProgressBar
-    * Dialogs
-    * Toast & Snackbar
-* Android Jetpack
-    * Foundation Components
-        * AppCompat
-        * Android KTX
-        * Multidex
-    * Architecture Components
-        * LiveData
-        * ViewModel
-        * DataBinding
-        * Paging
-        * Work Manager
-        * Navigation
-    * Behaviour Components
-        * Download Manager
-        * Media Playback
-        * Notification
-        * Permissions
-        * Preference
-        * Sharing
-        * Slice
-    * UI Component
-        * Animation & Transition
-        * Android Auto
-        * Emoji
-        * Palette
+* **App components**: Activity, Service (foreground services), BroadcastReceiver, ContentProvider
+* **App Manifest**, **Resources** (strings, drawables, qualifiers, localization), **Permissions**
+* **Intents**: explicit/implicit, PendingIntent, deep links and App Links
+* **Lifecycle**: Activity lifecycle, configuration changes, process death, saved state (`ViewModel` + `SavedStateHandle`)
+* **Modern system behavior**: edge-to-edge UI, predictive back, Photo Picker, runtime permission flows
+* **Core Jetpack libraries**: Core KTX, Lifecycle, ViewModel, Navigation, WorkManager, DataStore, Room, App Startup
+* **View system *(legacy)***: XML layouts, ConstraintLayout, ViewBinding, RecyclerView, Fragments, custom views (Canvas, Paint). Learn enough to maintain existing apps.
+* **Old libraries to recognize *(legacy)***: LiveData, DataBinding, Multidex, Slices, `AsyncTask`
 
 ---
 
@@ -204,1504 +142,1232 @@ Goal: Understand the platform lifecycle & app structure.
 
 Goal: Build modern, reactive UIs with Material 3.
 
-* Composables
-* Sate & Recomposition
-* Remember/State Hoisting
-* Layouts :
-    * Row
-    * Column
-    * Box
-    * Lazy Lists
-    * Modifiers
-* Navigation-Compose
-* Argument Passing
-* Backstack
-* Animations :
-    * Animate*AsState
-    * Transitions
-    * Animated Visibility
-* Accessibility :
-    * Content Description
-    * Talkback
-    * Semantics
-* Large Screens & Foldables :
-    * Adaptive Layouts (WindowSizeClass)
-* Widgets (Glance)
-* Notifications Styles
-* Scaffold
-    * Snackbar
-    * Top Bar
-    * Bottom Bar
-    * Floating Action Button
+* **Composables**, **state and recomposition**, `remember`, `rememberSaveable`, state hoisting
+* **Layouts**: Row, Column, Box, LazyColumn/LazyRow/LazyGrid, Modifiers, `ConstraintLayout` for Compose
+* **Material 3**: theming, dynamic color, typography, Scaffold, top/bottom bars, FAB, Snackbar, dialogs, bottom sheets
+* **Navigation**: Navigation Compose (and the newer Navigation 3), type-safe routes, argument passing, back stack
+* **Side effects**: `LaunchedEffect`, `DisposableEffect`, `rememberCoroutineScope`, `collectAsStateWithLifecycle`
+* **Animations**: `animate*AsState`, `AnimatedVisibility`, transitions, shared element transitions
+* **Adaptive UI**: `WindowSizeClass`, adaptive layouts, foldables, tablets, ChromeOS
+* **Accessibility**: content descriptions, semantics, TalkBack, touch target sizes
+* **Interop**: `AndroidView` and `ComposeView` for migrating View-based screens
+* **Compose performance**: stability, `derivedStateOf`, keys in lazy lists, Compose compiler metrics
+* **Previews and tooling**: `@Preview`, Layout Inspector, UI tests
 
 ---
 
-### 4) 🏢 Architectures & State Management
+### 4) 🏢 Architecture and State Management
 
 Goal: Scalable, testable app structure.
 
-* Architectures :
-    * Model-View-ViewModel (MVVM)
-    * Model-View-Intent (MVI)
-    * Model-View-Presenter (MVP)
-* Layers :
-    * UI → ViewModel → UseCases → Repository → Data Source
-* Unidirectional Data Flow (UDF)
-* StateFlow/SharedFlow
-* Modularization :
-    * Feature
-    * Core
-    * Library Modules
-    * Dynamic Feature Delivery
-* Tools :
-    * DI
-        * Hilt (Dagger)
-        * Koin
-    * State
-        * Kotlin Coroutines + Flow
+* **Layers**: UI → ViewModel → (optional) Use Cases → Repository → Data Sources
+* **Patterns**: MVVM, MVI, Unidirectional Data Flow (UDF), single source of truth. MVP is *(legacy)*.
+* **UI state**: immutable state classes, `StateFlow`, one-time events handled as state
+* **Dependency Injection**: Hilt (built on Dagger), Koin, or manual DI. Learn why DI matters first.
+* **Modularization**: `app`, `feature:*`, `core:*`, convention plugins, dynamic feature delivery
+* **Principles**: separation of concerns, SOLID, pragmatic Clean Architecture
+* **Read**: Google's official *Guide to app architecture*
 
 ---
 
-### 5) 💉 Data & Persistence
+### 5) 💉 Data and Persistence
 
 Goal: Store and cache data safely.
 
-* Preferences Replacement :
-    * DataStore (Proto/Preference)
-* SQL with Room :
-    * Entities
-    * DAOs
-    * Relations
-    * Migrations
-* Offline-First Strategies :
-    * Caching
-    * Pagination
-* Files
-* MediaStore
-* Scoped Storage
-* Encryption :
-    * EncryptionSharedPreference/SQLCipher/EncryptedFile
+* **Key-value and typed settings**: DataStore (Preferences and Proto). SharedPreferences is *(legacy)*.
+* **SQL with Room**: entities, DAOs, relations, migrations, Flow queries, KSP
+* **Offline-first**: local database as source of truth, caching, sync strategies, pagination
+* **Files and media**: app-specific storage, Scoped Storage, MediaStore, Photo Picker
+* **Encryption**: Android Keystore, Tink, SQLCipher. Note that the Jetpack `security-crypto` APIs are deprecated.
 
 ---
 
-### 6) 🛜 Networking & APIs
+### 6) 🛜 Networking and APIs
 
-Goal: Robust HTTP/WS serialization.
+Goal: Robust HTTP and real-time communication.
 
-* HTTP Basics
-* REST
-* GraphQL
-* WebSocket
-* Error Handling
-* Retries
-* TimeOuts
-* Offline Strategy
-* Interceptors
-* Logging
-* Caching (OkHttp Cache)
-* Tools :
-    * Rest :
-        * Retrofit + OkHttp
-    * Serialization :
-        * Kotlinx Serialization
-        * Moshi/Gson
-    * GraphQL :
-        * Apollo Kotlin
-    * WebSocket :
-        * OkHttp WS
-        * Ktor Client
-    * Pagination :
-        * Paging 3
-    * Spring Boot
-    * RxJava
+* **Concepts**: HTTP basics, REST, GraphQL, WebSocket, authentication (OAuth 2.0, JWT), token refresh
+* **Resilience**: error handling, retries with backoff, timeouts, connectivity awareness, caching
+* **Tools**:
+    * REST: Retrofit + OkHttp, or Ktor Client
+    * Serialization: kotlinx.serialization (Moshi is also fine; Gson is *legacy*)
+    * GraphQL: Apollo Kotlin
+    * WebSocket: OkHttp WebSocket, Ktor Client
+    * Images: Coil
+    * Pagination: Paging 3
+    * Observability: OkHttp logging interceptor, Chucker or Flipper-style inspectors (debug builds only)
+    * RxJava *(legacy)*
 
 ---
 
-### 7) 🪶 Concurrency — Coroutines & Flow
+### 7) 🪶 Concurrency: Coroutines and Flow
 
-Goal: Efficient async programming.
+Goal: Efficient, safe async programming.
 
-* Suspend Functions
-* CoroutineScope
-* Dispatchers
-* Builders :
-    * Launch
-    * Async
-    * Structured Concurrency
-* Cold vs Hot Streams :
-    * Flow/StateFlow/SharedFlow
-* Operators :
-    * Map
-    * FlatMapLatest
-    * Debounce
-    * Catch
-    * Retry
-* Lifecycle awareness with viewModelScope
+* Suspend functions, `CoroutineScope`, structured concurrency, cancellation
+* Dispatchers (`Main`, `IO`, `Default`), `viewModelScope`, `lifecycleScope`
+* Builders: `launch`, `async`/`await`, `withContext`, `supervisorScope`
+* Cold vs hot streams: `Flow`, `StateFlow`, `SharedFlow`, `stateIn`, `shareIn`
+* Operators: `map`, `combine`, `flatMapLatest`, `debounce`, `catch`, `retry`, `distinctUntilChanged`
+* Exception handling in coroutines, testing coroutines (`runTest`, Turbine)
 
 ---
 
-### 8) 👾 Background Work & System APIs
+### 8) 👾 Background Work and System APIs
 
-Goal: Respect battery & system policies.
+Goal: Respect battery and system policies.
 
-* WorkManager (Deferrable)
-* Foreground Service (only when required)
-* Alarms/Exact Alarms
-* Doze/App Standby
-* Battery Optimization
-* Broadcasts
-* JobScheduler Basics
-* Foreground Service Notification & User-Visible Tasks
+* **WorkManager** for deferrable and guaranteed work
+* **Foreground services** (only when required) with the correct foreground service type
+* Alarms and exact alarm restrictions
+* Doze, App Standby, battery optimization, background execution limits
+* Broadcasts and manifest vs runtime receivers
+* Notifications: channels, styles, runtime notification permission, user-visible tasks
 
 ---
 
 ### 9) 💽 Device Capabilities
 
-Goal: Integrate hardware/services.
+Goal: Integrate hardware and platform services.
 
-* Location (FusedLocationProvider)
-* Geofencing
-* Google Maps
-* CameraX (Photo/Video)
-* Media Capture & Playback
-* Bluetooth LE
-* NFC
-* Biometrics
-* WIFI
-* Sensors (Accelerometer, Gyroscope)
-* Permissions UX
+* Location (Fused Location Provider), geofencing, Maps (Maps Compose)
+* **CameraX** (photo, video, analysis), **Media3** (playback, ExoPlayer)
+* Bluetooth LE, NFC, Wi-Fi, sensors (accelerometer, gyroscope)
+* **Biometrics**, **Credential Manager** (passkeys, Sign in with Google)
+* **Health Connect** (health and fitness data)
+* Permissions UX: ask in context, handle "denied" gracefully
 
 ---
 
-### 10) 🔥 Firebase/Backend Integrations
+### 10) 🔥 Firebase and Backend Integrations
 
-Goal: ship faster with managed services.
+Goal: Ship faster with managed services.
 
-* Auth (Email/OAuth)
-* Firestore/Realtime DB
-* Storage
-* Crashlytics
-* Analytics
-* Remote Config
-* A/B Testing
-* Firebase Cloud Messaging (Push)
+* Authentication (email, OAuth, passkeys)
+* Firestore / Realtime Database, Cloud Storage
+* Crashlytics, Analytics, Performance Monitoring
+* Remote Config, A/B Testing
+* Firebase Cloud Messaging (push)
 * App Distribution
+* Alternatives: Supabase, Appwrite, a custom backend (see [Cloud and Backend](#-cloud-and-backend))
 
 ---
 
 ### 11) 🧪 Testing Strategy
 
-Goal: Confident changes with fast feedback
+Goal: Confident changes with fast feedback.
 
-* Unit Tests (JUnit4/5)
-* Fakes/Mocks (MockK)
-* Instrumentation & UI Tests :
-    * Espresso
-    * Compose UI Testing
+* Unit tests: JUnit 4/5, MockK or fakes, Turbine for Flow, `kotlinx-coroutines-test`
+* UI tests: Compose UI testing, Espresso (for View-based screens)
 * Robolectric for fast JVM tests of Android code
-* Snapshot testing :
-    * Paparazzi (Optional)
-* API tests with MockWebServer
-* Contract Tests For DTOs
+* Screenshot testing: Paparazzi or Roborazzi *(optional)*
+* API tests with MockWebServer, contract tests for DTOs
+* Test pyramid: many unit tests, fewer integration tests, few end-to-end tests
+* Prefer **fakes** over heavy mocking where practical
 
 ---
 
-### 12) 🫁 Performance & Quality
+### 12) 🫁 Performance and Quality
 
-Goal: Smooth UX. small APKs, no leaks
+Goal: Smooth UX, small APKs, no leaks.
 
-* Profilers
-    * CPU
-    * Memory
-    * Network
-    * Startup tracing
-* ANRs & StrictMode
-* Choreographer Frame Drops
-* Lint
-* Ktlint/Detekt
-* Spotless
-* Static Analysis In CI
-* R8/ProGuard Rules
-* Resource Shrinking
-* Baseline Profiles
+* **Profiling**: Android Studio Profiler (CPU, memory, network, energy), Perfetto, system tracing
+* **Benchmarking**: Macrobenchmark, **Baseline Profiles**, startup optimization
+* **Jank and responsiveness**: frame drops, ANRs, StrictMode
+* **Leaks**: LeakCanary
+* **Static analysis**: Android Lint, ktlint, Detekt, Spotless
+* **Shrinking**: R8 rules, resource shrinking, app size analysis
+* **Platform requirements**: keep up with target API level and 16 KB page size support for native code
 
 ---
 
-### 13) 🔐 Security & Privacy
+### 13) 🔐 Security and Privacy
 
-Goal: Protect users & comply with play policies
+Goal: Protect users and comply with Google Play policies.
 
-* HTTP/TLS
-* Networking Security Config
-* Certificate Pinning
-* Safe Storage :
-    * EncryptedFile
-    * Tink/SQLCipher
-* Biometric Prompt
-* Device Credentials
-* Play Integrity API
-* Tamper/Root Checks (As Needed)
-* Permissions Best Practices
-* Data Safety Form
-* Privacy Notices
+* HTTPS/TLS, Network Security Config, certificate pinning (know the trade-offs)
+* Safe storage: Keystore, Tink, SQLCipher
+* Biometric Prompt and device credentials
+* **Play Integrity API**, tamper and root checks (as needed)
+* Never ship secrets in the APK. Use a backend for sensitive keys.
+* Permission best practices and data minimization
+* Data Safety form, privacy policy, account deletion requirements
+* OWASP MASVS as a checklist
 
 ---
 
-### 14) 🛒 Build, Release & Play Console
+### 14) 🛒 Build, Release and Play Console
 
-Goal: Ship confidently & Iteratively.
+Goal: Ship confidently and iteratively.
 
-* Gradle Kotlin DSL
-* Build Variants
-* Product Flavors
-* Versioning (SemVer)
-* Changelogs
-* Release Notes
-* App bundled (AAB)
-* Singing Configs
-* Play Console Tracks
-* In-App Updates
-* Play Billing (Subs/One-Time)
-* Feature Flags / Remote Config for safe launches
+* Gradle Kotlin DSL, build types, product flavors, build variants
+* Versioning (SemVer + `versionCode`), changelogs, release notes
+* **Android App Bundles (AAB)**, signing configs, **Play App Signing**
+* Play Console tracks: internal, closed, open, production, staged rollouts
+* Store listing, screenshots, content rating, target audience
+* In-App Updates, **Play Billing** (subscriptions and one-time purchases)
+* Feature flags and Remote Config for safe launches
 
 ---
 
 ### 15) 🎡 CI/CD Automation
 
-Goal: Repeatable builds. instant feedback
+Goal: Repeatable builds, instant feedback.
 
-* GitHub Actions/Bitrise/CircleCI
-* Pipelines :
-    * Assemble
-    * Test
-    * Lint
-    * Static Analysis
-    * Artifact Upload
-* Fastlane (Optional)
-* Firebase App Distribution
-* Caching Cradle & Node Modules
-* build Scans
+* GitHub Actions, Bitrise or CircleCI
+* Pipeline: assemble → unit tests → lint → static analysis → instrumented tests → artifact upload
+* Gradle build cache, dependency caching, Gradle build scans
+* Signing and secrets handled through CI secrets
+* Fastlane or Gradle Play Publisher *(optional)*, Firebase App Distribution
 
 ---
 
-### 16) 🔭 Monitoring & Observability
+### 16) 🔭 Monitoring and Observability
 
-Goal: Know when things break — before users do.
+Goal: Know when things break, before users tell you.
 
-* Crash Reporting :
-    * Crashlytics
-    * Sentry
-* Logs :
-    * Timber
-    * Structured Logs
-    * Log Sampling
-* Performance Monitoring :
-    * Firebase Perf
-    * OpenTelemetry (Advanced)
+* **Crash reporting**: Crashlytics, Sentry
+* **Logs**: Timber, structured logs, log levels per build type
+* **Performance**: Firebase Performance, Android vitals in Play Console
+* **Advanced**: OpenTelemetry *(optional)*
 
 ---
 
-### 17) 🍕 Kotlin Multiplatform
+### 17) 🪐 Beyond Phones
 
-Goal: Build apps that share business logic across Android, iOS, Desktop and web, while keeping native UI for each
-platform.
+Goal: Expand to other form factors.
 
-* Development Setup
-    * Install Kotlin Multiplatform plugin
-    * Configure Gradle for Multiplatform projects
-* Kotlin Foundations
-* Understand the KMP Philosophy
-    * What is Kotlin Multiplatform (KMP)
-    * What can be shared (logic) vs what stays platform-specific (UI)
-    * How Kotlin code compiles to JVM (Android), Native (iOS), JS (Web)
-* Learn KMP Project Structure
-    * shared module → common Kotlin code
-    * androidApp → Android-specific UI (Compose or XML)
-    * iosApp → iOS-specific UI (SwiftUI or UIKit)
-* Understand how Gradle targets work
-    * jvm(), ios(), iosSimulatorArm64(), js(), etc.
-    * How expect / actual declarations bridge platform differences
-* Shared Code & Business Logic
-    * Models & data classes
-    * Networking (Ktor)
-    * JSON parsing (Kotlinx.serialization)
-    * Database (SQLDelight or Realm)
-    * Dependency Injection (Koin or Kodein)
-* Coroutines & Flows in KMP
-    * Learn how to use Coroutines for background tasks
-    * Flow for reactive data streams
-    * Use libraries like kotlinx. Coroutines (work across platforms)
-* Platform Integration
-    * Use expect and actual to handle platform-specific APIs (like File I/O, Bluetooth, etc.)
-    * Learn to call shared code from Swift and Kotlin
-    * Manage platform dependencies via Gradle
-* Testing & Debugging
-    * Unit tests with kotlinTest / Kotest
-    * Run tests across platforms
-    * Debug shared code and platform code in IDE
-* Advanced Topics
-    * Compose Multiplatform (for shared UI)
-    * Kotlin/Wasm (for Web)
-    * Build pipelines (Gradle & Ci/CD for KMP)
-    * KMP libraries development
-    * Performance optimization
+* Large screens, foldables and ChromeOS (adaptive layouts)
+* Wear OS (Compose for Wear OS, Tiles, complications)
+* Android TV / Google TV
+* Android Auto and Android Automotive OS
+* App widgets with **Glance**, App Shortcuts
+* Dynamic feature modules and on-demand delivery
 
 ---
 
-### 18) 🍻 Compose Multiplatform
+### 18) 🎨 Code Style, Docs and Collaboration
 
-Goal: Build cross-platform UIs (Android, Desktop, iOS. Web) using one kotlin codebase, powered by Jetpack Compose
+Goal: Sustainable, team-friendly code.
 
-* kotlin Foundations
-* Understand Jetpack Compose (Android-first)
-* Get familiar Compose Multiplatform
-    * What CMP is
-    * How it connects Kotlin targets (Desktop, iOS, Web)
-    * Difference between KMP and CMP
-    * Supported targets (Android, Desktop, iOS. Web)
-* Setup Development Environment
-    * Install Kotlin Multiplatform plugin
-    * Setup Gradle with Compose Multiplatform dependencies
-    * Verify you can build for Desktop, Android and iOS
-* Learn Project Structure
-    * shared → business logic + shared UI (Compose code)
-    * androidApp → Android launcher
-    * desktopApp → Desktop launcher
-    * iosApp → iOS launcher
-    * webApp → Web launcher
-* Dive Deep into shared UI
-* Data & Business Logic Integration
-* Target-Specific Customization
-* Deploy & Optimize
+* Kotlin coding conventions and Android Kotlin style guide
+* ktlint + Detekt
+* ADRs (Architecture Decision Records), docs in repo
+* Conventional Commits, PR templates, CODEOWNERS
+* Feature flag and A/B experiment hygiene
 
 ---
 
-### 19) 🪐 Advanced & Ecosystems
+### 19) ♻️ Quality Bar (Definition of Done)
 
-Goal: Expend beyond phones and code sharing.
+A release-ready Android app should meet these:
 
-* Wear OS
-* Android TV
-* Android Auto Specifics
-* Dynamic Features & On-Demand Modules
-* App Widgets (Glance)
-* Tiles (Wear)
-* Shortcuts
-* Slices
-
----
-
-### 20) 🎨 Code Style. Docs & Collaborations
-
-Goal: Sustainable. Team-Friendly Code.
-
-* Kotlin Style Guide
-* Ktlint + Detekt
-* ADRs (Architecture Decision Records)
-* Docs in Repo
-* Conventional Commits
-* PR Templates
-* CodeOwners
-* Feature Flags & A/B Experiment Hygiene
-
----
-
-### 21) ♻️ Quality Bar (Definition of Done)
-
-* Unit tests for business logic
-* UI test for critical flows
-* Lint/Detekt Clean
-* 0 Memory Leaks
-* Startup < 1.5s on mid-range devices
-* Dark Mode
-* Accessibility Passes
-* Localization Ready
-* Proguard/R8 Minification + Resource Shrink
-* Crash-Free Sessions > 99.5% on release
+* [ ] Unit tests cover business logic
+* [ ] UI tests cover critical user flows
+* [ ] Lint and Detekt are clean
+* [ ] No known memory leaks (checked with LeakCanary)
+* [ ] Fast cold start on a mid-range device (target under 2 seconds, measured with Macrobenchmark)
+* [ ] Edge-to-edge, dark mode and dynamic type/font scaling look right
+* [ ] Accessibility checks pass (TalkBack, contrast, touch targets)
+* [ ] Localization-ready, RTL tested
+* [ ] R8 minification and resource shrinking enabled and tested
+* [ ] Crash-free sessions above 99.5% after release
 
 ---
 
 ## 🍎 iOS Development
 
-### 1) ⚙️ macOS & Xcode Setup
+### 1) ⚙️ macOS and Xcode Setup
 
 Goal: Set up your environment and get comfortable with Xcode.
 
-* Install macOS (on a Mac or virtual machine)
-* Install Xcode from App Store
-* Learn Xcode's interface — editor, simulator, debug area. and project navigator
-* Set up Command Line Tools :
-   ```bash
-   xcode-select --install
-   ```
+* A Mac is required for building and shipping iOS apps
+* Install **Xcode** from the Mac App Store
+* Learn the interface: editor, previews, simulator, debug area, project navigator
+* Install Command Line Tools:
+  ```bash
+  xcode-select --install
+  ```
+* Learn schemes, targets, build configurations and `Info.plist` / build settings
 
 ---
 
 ### 2) 🍏 Understanding the Apple Ecosystem
 
-Goal: Understand how Apple's development ecosystem and platforms work together.
+Goal: Understand how Apple's platforms and distribution work.
 
-* Learn about iOS. iPadOS, watchOS, tvOS, and macOS
-* Understand App Lifecycle in Apple platforms
-* Learn about App Store, developer Program, and Provisioning Profiles
-* Explore Apple Human Interface Guidelines (HIG) — the foundation of UI design
-* Know the difference between App IDs, Certificates, and Profiles
-
----
-
-### 3) 🕊️ Swift Programming Language — Basics
-
-Goal: Build a strong foundation in Swift, Apple's main language.
-
-* Variables, constants, data types
-* Control Flow : if, switch, loops
-* Functions & closures
-* Optionals and ?? (Elvis-style operator)
-* Structs, classes, and enums
+* iOS, iPadOS, watchOS, tvOS, macOS, visionOS
+* App lifecycle on Apple platforms (SwiftUI `App` lifecycle, scene phases)
+* Apple Developer Program, App IDs, certificates, provisioning profiles, automatic signing
+* Apple Human Interface Guidelines (HIG), the foundation of Apple UI design
 
 ---
 
-### 4) 🦅 Swift — Intermediate Concepts
+### 3) 🕊️ Swift Programming Language: Basics
 
-Goal: Understand the structure of Swift apps and intermediate language mechanics.
+Goal: Build a strong foundation in Swift.
+
+* Variables and constants (`let`/`var`), types, string interpolation
+* Control flow: `if`, `switch` (pattern matching), loops, ranges
+* Functions and closures
+* Optionals: optional binding, `guard let`, `??` (nil-coalescing), optional chaining
+* Structs, classes, enums with associated values
+* Collections: Array, Dictionary, Set
+
+---
+
+### 4) 🦅 Swift: Intermediate Concepts
+
+Goal: Understand intermediate language mechanics.
 
 * Protocols and extensions
-* Generics
-* Access control (public, private, internal)
-* Error handling (do-try-catch)
-* Initializers
-* Value vs Reference types
-* Mutating methods and computed properties
+* Generics and `some`/`any` types
+* Access control (`public`, `internal`, `fileprivate`, `private`)
+* Error handling (`throws`, `do`-`try`-`catch`, `Result`)
+* Initializers, computed properties, property observers, `mutating` methods
+* Value types vs reference types
+* Property wrappers
 
 ---
 
-### 5) 🐦‍🔥 Swift — Advanced Concepts
+### 5) 🐦 Swift: Advanced Concepts
 
-Goal: Master advanced Swift features and best practices.
+Goal: Write modern, safe Swift.
 
 * Protocol-oriented programming
-* Functional programming concepts
-* Memory management (ARC, retain cycles, weak/unowned references)
-* Concurrency with async/await
-* Combine framework basics
+* Memory management: ARC, retain cycles, `weak`/`unowned`
+* **Swift Concurrency**: `async`/`await`, `Task`, structured concurrency, `actor`, `@MainActor`, `Sendable`
+* **Swift 6 language mode** and strict concurrency checking
+* Macros and result builders (understand how SwiftUI uses them)
+* Functional patterns: `map`, `filter`, `reduce`, `compactMap`
 
 ---
 
-### 6) 🖌️ UIKit Fundamentals
+### 6) 🔷 SwiftUI Fundamentals
 
-Goal: Learn the classic framework that powers most existing iOS apps.
+Goal: Learn the modern declarative UI framework.
 
-* Understand UIViewController lifecycle
-* Learn Storyboards, XIBs, and Programmatic UI
-* Master Auto Layout, constraints, and stack views
-* Use common components:
-* UILabel, UIButton, UIImageView, UITextField
-* UITableView, UICollectionView
-
----
-
-### 7) 🧭 Navigation and Data Flow (UIKit)
-
-Goal: Learn how to structure multi-screen apps.
-
-* UINavigationController, UITabBarController, UIPageViewController
-* Segues and manual navigation
-* Passing data between view controllers
-* Delegation pattern and NotificationCenter
+* Declarative vs imperative UI
+* Building blocks: `View`, `Text`, `Image`, `VStack`, `HStack`, `ZStack`, `List`, `ScrollView`, `LazyVStack`, `Form`
+* Modifiers and layout system
+* **State and data flow**:
+    * `@State`, `@Binding`
+    * `@Observable` (Observation framework), `@Bindable`
+    * `@Environment`
+    * `@StateObject`, `@ObservedObject`, `@EnvironmentObject` *(legacy, still common in older code)*
+* Previews and the SwiftUI lifecycle
+* Animations, transitions and gestures
 
 ---
 
-### 8) 🔷 SwiftUI Fundamentals
+### 7) 🧭 Navigation and App Structure (SwiftUI)
 
-Goal: Learn the modern declarative UI framework for iOS.
+Goal: Structure multi-screen apps.
 
-* Understand declarative UI vs imperative UI
-* Learn basic building blocks: View, Text, Image, VStack, HStack, ZStack
-* Use state management:
-    * @State
-    * @Binding
-    * @ObservedObject
-    * @EnvironmentObject
+* `NavigationStack` with value-based navigation and `NavigationPath`
+* `TabView`, sheets, full-screen covers, alerts and confirmation dialogs
+* Passing data between screens, deep links and URL handling
+* Coordinator/router patterns for larger apps
 
 ---
 
-### 9) 🚉 State Management
+### 8) 🚉 Data Persistence
 
-Goal: Learn how to store, manage, and persist data locally.
+Goal: Store and manage data locally.
 
-* UserDefaults (simple key-value)
-* FileManager (documents & files)
-* Core Data (relational model)
-* SwiftData (new Apple ORM)
-* Keychain (secure storage)
-
----
-
-### 10) 🛜 Networking and APIs
-
-Goal: Fetch and process real-world data using APIs.
-
-* Understand REST APIs and JSON
-* Use URLSession for network calls
-* Parse data using Codable
-* Implement async networking with async/await
-* Handle errors and loading states gracefully
+* `UserDefaults` / `@AppStorage` (simple settings)
+* `FileManager` (documents and files)
+* **SwiftData** (modern persistence, built on Core Data)
+* Core Data *(legacy, still widely used)*
+* **Keychain** for secrets and tokens
+* CloudKit / iCloud sync
 
 ---
 
-### 11) 🪮 Combine & Reactive Programming
+### 9) 🛜 Networking and APIs
 
-Goal: Learn how to handle asynchronous data streams reactively.
+Goal: Fetch and process real-world data.
 
-* Understand Publisher, Subscriber, Operator concepts
-* Bind network data to UI
-* Manage app state using Combine pipelines
-* Integrate Combine with SwiftUI views
-
----
-
-### 12) 🎁 Swift Package Manager & Dependencies
-
-Goal: Manage third-party libraries efficiently.
-
-* Use Swift Package Manager (SPM) inside Xcode
-* Understand CocoaPods and Carthage (legacy managers)
-* Add packages like Alamofire, Kingfisher, or Lottie
-* Learn about semantic versioning and dependency updates
+* REST and JSON
+* `URLSession` with `async`/`await`
+* `Codable` for decoding and encoding
+* Error handling, loading and empty states, retries
+* Authentication (OAuth 2.0 / Sign in with Apple), token storage in Keychain
+* Image loading and caching
 
 ---
 
-### 13) 🛠️ App Architecture
+### 10) 🛠️ App Architecture
 
-Goal: Structure scalable and maintainable iOS applications.
+Goal: Structure scalable, maintainable apps.
 
-* MVC (Model-View-Controller)
-* MVVM (Model-View-ViewModel)
-* VIPER
-* Clean Architecture
-* Implement MVVM with SwiftUI + Combine
-* Separate layers (UI, Logic, Data)
-* Understand dependency injection basics
+* MVVM with SwiftUI and `@Observable`
+* Layered design: UI, domain/logic, data
+* Dependency injection (initializer injection, SwiftUI `Environment`)
+* The Composable Architecture (TCA) *(optional, popular in some teams)*
+* MVC, VIPER *(legacy, know them for older codebases)*
 
 ---
 
-### 14) 🗼 Design & UI/UX Principles
+### 11) 🎁 Swift Package Manager and Dependencies
 
-Goal: Build apps that feel native and delightful to use.
+Goal: Manage libraries efficiently.
 
-* Learn Apple’s Human Interface Guidelines
-* Use color, spacing, typography, and alignment properly
-* Implement Dark Mode support
-* Use SF Symbols and Dynamic Type
-* Add accessibility features (VoiceOver, larger text)
+* **Swift Package Manager (SPM)** inside Xcode, which is the default today
+* Semantic versioning and dependency updates
+* Splitting your app into local packages (modularization)
+* CocoaPods and Carthage *(legacy)*
+* Common packages: Kingfisher or Nuke (images), Lottie (animation), swift-log, swift-collections
 
 ---
 
-### 15) 🌈 Advanced SwiftUI & UIKit Integration
+### 12) 🗼 Design and UI/UX Principles
 
-Goal: Bridge SwiftUI and UIKit for flexible, hybrid apps.
+Goal: Build apps that feel native.
 
-* Use UIViewRepresentable and UIViewControllerRepresentable
-* Add UIKit components inside SwiftUI views
-* Create animations, transitions, and gesture recognizers
-* Migrate old UIKit projects to SwiftUI progressively
+* Human Interface Guidelines
+* Typography, spacing, color, alignment, SF Symbols, Dynamic Type
+* Dark Mode and the latest Apple design language (Liquid Glass on current OS versions)
+* Accessibility: VoiceOver, larger text, reduced motion, contrast
+* iPad layouts, adaptive UI, Split View and multitasking
+
+---
+
+### 13) 🧰 UIKit Essentials
+
+Goal: Read, maintain and extend UIKit code.
+
+* `UIViewController` lifecycle
+* Auto Layout, stack views, programmatic UI, Storyboards/XIBs
+* `UITableView`, `UICollectionView` (diffable data sources, compositional layout)
+* Navigation: `UINavigationController`, `UITabBarController`
+* Delegation, `NotificationCenter`, target-action
+
+> New apps should start with SwiftUI. UIKit still matters because large production apps and many libraries use it.
+
+---
+
+### 14) 🌈 SwiftUI and UIKit Interop
+
+Goal: Bridge both frameworks.
+
+* `UIViewRepresentable`, `UIViewControllerRepresentable`
+* `UIHostingController` to embed SwiftUI in UIKit
+* Migrating UIKit screens to SwiftUI gradually
+
+---
+
+### 15) 🪮 Reactive Programming *(optional)*
+
+Goal: Handle async streams reactively.
+
+* Combine: publishers, subscribers, operators, `@Published`
+* `AsyncSequence` and `AsyncStream` (the modern alternative for many cases)
+* When to use Combine vs `async`/`await`
 
 ---
 
 ### 16) 🧪 Testing
 
-Goal: Ensure code reliability and maintainability.
+Goal: Ensure reliability.
 
-* Learn XCTest framework for unit tests
-* Write UI tests and snapshot tests
-* Mock API responses
-* Apply Test-Driven Development (TDD) concepts
-* Automate tests before release
-
----
-
-### 17) 🦾 Debugging & Profiling
-
-Goal: Detect, fix, and prevent performance and memory issues.
-
-* Learn Xcode debugger (breakpoints, watchpoints, variable inspection)
-* Use Instruments to analyze CPU, memory, and energy usage
-* Detect memory leaks and optimize performance
-* Handle and interpret crash reports
+* **Swift Testing** (`@Test`, `#expect`) for modern unit tests
+* **XCTest** for UI tests, performance tests, and older codebases
+* Mock network layers with protocols or `URLProtocol`
+* Snapshot tests *(optional)*
+* Test plans in Xcode, code coverage, TDD concepts
 
 ---
 
-### 18) 🛒 App Distribution & App Store
+### 17) 🦾 Debugging and Profiling
 
-Goal: Learn how to prepare and publish your app.
+Goal: Find and fix performance, memory and crash issues.
 
-* Join the Apple Developer Program
-* Manage Certificates, App IDs, and Provisioning Profiles
-* Configure App Store Connect and TestFlight
-* Prepare your app with icons, launch screens, and versioning
-* Submit the app and handle updates
+* Xcode debugger: breakpoints, watchpoints, view debugger, memory graph
+* **Instruments**: Time Profiler, Allocations, Leaks, Energy, SwiftUI instrument
+* Read and symbolicate crash reports (Xcode Organizer)
+* Unified logging with `Logger` / `os_log`
 
 ---
 
-### 19) 💇‍♂️ Continuous Integration / Delivery (CI/CD)
+### 18) 🛒 App Distribution and App Store
 
-Goal: Automate build, testing, and release pipelines.
+Goal: Prepare and publish your app.
 
-* Use Fastlane for automation (signing, builds, screenshots)
-* Set up GitHub Actions, Bitrise, or Xcode Cloud
-* Automate testing and beta distribution
-* Maintain versioning and changelogs automatically
+* Apple Developer Program, certificates, App IDs, provisioning profiles
+* App Store Connect, **TestFlight** (internal and external testing)
+* App icons, launch screen, versioning (version and build number)
+* Privacy manifests, App Privacy ("nutrition labels"), required-reason APIs, App Tracking Transparency
+* App Review guidelines, submission, phased releases
+* **StoreKit 2** for in-app purchases and subscriptions
+
+---
+
+### 19) 💇 Continuous Integration / Delivery (CI/CD)
+
+Goal: Automate build, test and release.
+
+* **Xcode Cloud**, GitHub Actions or Bitrise
+* **Fastlane** for signing, builds, screenshots, uploads
+* Automated tests and beta distribution
+* Automated versioning and changelogs
 
 ---
 
 ### 20) 🏖️ Advanced Topics
 
-Goal: Explore specialized iOS frameworks and technologies.
+Goal: Explore specialized Apple frameworks.
 
-* Swift Concurrency (Tasks, Actors)
-* Notifications: Local & Push (with Firebase or APNs)
-* Widgets & App Extensions
+* Local and push notifications (APNs, Firebase Cloud Messaging)
+* **Widgets**, **Live Activities**, App Extensions
+* **App Intents**, Shortcuts and Siri integration
+* Background tasks (`BGTaskScheduler`)
 * CloudKit and iCloud sync
-* Core ML for machine learning
-* ARKit for augmented reality experiences
+* On-device AI: Core ML, Vision, Natural Language, **Foundation Models** framework
+* ARKit / RealityKit
+* HealthKit, MapKit, Core Location, AVFoundation
 
 ---
 
 ### 21) 💫 Going Beyond
 
-Goal: Expand your skill set beyond iPhone apps.
+Goal: Expand beyond iPhone apps.
 
-* Build macOS apps using SwiftUI
-* Develop for watchOS and tvOS
+* macOS apps with SwiftUI
+* watchOS, tvOS, visionOS
 * Contribute to open-source Swift packages
-* Publish your own Swift libraries via Swift Package Manager
+* Publish your own Swift package
+* Server-side Swift (Vapor, Hummingbird) *(optional)*
 
 ---
 
 ## 🌐 Cross-Platform
 
-### 1) ⚙️ Introduction & Setup
+Goal: Ship to Android and iOS (and sometimes desktop and web) without maintaining two separate codebases.
 
-Goal: Understand the Flutter ecosystem and successfully run your first Flutter app.
+Learning order used in this roadmap:
 
-* What Flutter is, why it’s cross-platform
-* How Flutter works (widgets, Dart, rendering)
-* Install Flutter SDK, Android Studio/VS Code, setup emulator
+| # | Stack | Language | UI approach | Best fit |
+|---|-------|----------|-------------|----------|
+| 1 | [Kotlin Multiplatform](#kotlin-multiplatform-kmp) + [Compose Multiplatform](#compose-multiplatform-cmp) | Kotlin | Native UI, or shared Compose UI | Teams with Kotlin/Android skills, sharing logic with native feel |
+| 2 | [React Native](#react-native) | JavaScript / TypeScript | Native views driven by React | Web and React developers, fast iteration with Expo |
+| 3 | [.NET MAUI](#net-maui) | C# | XAML (or C# markup) | .NET shops, enterprise and line-of-business apps |
+| 4 | [Flutter](#flutter-and-dart) | Dart | Own rendering engine (Impeller) | Pixel-identical custom UI on every platform |
 
----
-
-### 2) 🎯 Dart Programming Language
-
-Goal: Be comfortable writing pure Dart programs and understand Flutter’s base language.
-
-* Dart basics: variables, types, control flow, functions
-* Classes, objects, inheritance, mixins, generics
-* Null-safety, extensions, async/await, Futures & Streams
+> Pick **one** and go deep. Skills like architecture, networking, testing and CI/CD transfer between all of them.
 
 ---
 
-### 3) ❄️ Flutter Project Structure
+### Kotlin Multiplatform (KMP)
 
-Goal: Understand how Flutter projects are organized and how dependencies work.
+Goal: Share business logic across Android, iOS, desktop and web while keeping the freedom to use native UI.
 
-* Folder layout: lib/, pubspec.yaml, assets, build files
-* Packages & dependencies (flutter pub add, pubspec.yaml)
-* Flutter CLI basics (flutter run, flutter build)
+**Prerequisites**: solid Kotlin, plus basic Android and iOS knowledge.
 
----
+#### 1) 🧠 Understand the Philosophy
 
-### 4) 💊 Widgets & Layouts
+* What KMP is, and what can be shared (logic, data, networking) vs what stays platform-specific
+* How Kotlin compiles: JVM (Android, desktop), Kotlin/Native (iOS, macOS, Linux), Kotlin/JS and Kotlin/Wasm (web)
+* Shared UI is optional. You can share only logic and keep SwiftUI and Jetpack Compose.
 
-Goal: Build simple UIs using Flutter’s widget tree and layout system.
+#### 2) ⚙️ Setup
 
-* Stateless vs Stateful widgets
-* Core widgets: Container, Row, Column, Stack, ListView
-* Layout management, constraints, alignment, padding
+* Android Studio or IntelliJ IDEA with the **Kotlin Multiplatform plugin**
+* A Mac with Xcode if you want to build iOS
+* Start from the official project wizard at [kmp.jetbrains.com](https://kmp.jetbrains.com)
+* Use `kdoctor` to check your environment
 
----
+#### 3) 🗂️ Project Structure
 
-### 5) 🧭 Navigation & Routing
+* `shared` module: common Kotlin code (`commonMain`, `androidMain`, `iosMain`, tests)
+* `androidApp` (or `composeApp`): Android application
+* `iosApp`: Xcode project (SwiftUI or UIKit) consuming the shared framework
+* Gradle source sets and targets: `androidTarget()`, `iosArm64()`, `iosSimulatorArm64()`, `jvm()`, `js()`, `wasmJs()`
+* `expect` / `actual` declarations to bridge platform differences
 
-Goal: Create multi-screen apps with clean, maintainable navigation.
+#### 4) 📦 Shared Code and Business Logic
 
-* Navigator 1.0 (push/pop)
-* Named routes
-* Passing data between screens
-* Intro to go_router or auto_route
+* Models and use cases
+* Networking: **Ktor**
+* Serialization: **kotlinx.serialization**
+* Database: **Room (KMP)** or **SQLDelight**
+* Settings: **DataStore (KMP)** or multiplatform-settings
+* Dependency injection: **Koin** (or kotlin-inject)
+* Date and time: **kotlinx-datetime**
+* Image loading: Coil 3 or Kamel
 
----
+#### 5) 🔄 Coroutines and Flow in KMP
 
-### 6) 📡 State Management (Basics)
+* Coroutines and Flow work across all targets
+* Exposing Flows to Swift: **SKIE**, KMP-NativeCoroutines or callbacks
+* Threading model of Kotlin/Native (modern memory manager)
 
-Goal: Understand how Flutter manages UI state and re-renders widgets.
+#### 6) 🔌 Platform Integration
 
-* setState, lifting state up
-* State lifecycle (initState, dispose)
-* Stateless → Stateful conversion
+* Calling Swift/Objective-C APIs from Kotlin and Kotlin from Swift
+* Platform APIs behind interfaces or `expect`/`actual` (files, Bluetooth, biometrics)
+* Dependency management: Gradle, SPM and CocoaPods integration
 
----
+#### 7) 🧪 Testing and Debugging
 
-### 7) 🎉 Styling & Theming
+* `kotlin.test`, Kotest, Turbine
+* Running tests on JVM and iOS simulator targets
+* Debugging shared code from Android Studio and Xcode
 
-Goal: Make visually consistent, theme-based Flutter UIs.
+#### 8) 🚀 Advanced Topics
 
-* Material Design and Cupertino widgets
-* Custom themes, dark mode, fonts, colors
-* Reusable UI components
-
----
-
-### 8) 🛜 Networking & APIs
-
-Goal: Fetch and display data from real APIs with proper handling.
-
-* HTTP requests using http or dio
-* JSON parsing (manual & with json_serializable / Freezed)
-* Error handling & async data loading (FutureBuilder)
-
----
-
-### 9) 📀 Local Storage & Persistence
-
-Goal: Store and retrieve user data offline inside your Flutter app.
-
-* Key-value: shared_preferences, flutter_secure_storage
-* Local databases: Hive, sqlite, drift
-* Caching and local data models
+* Compose Multiplatform for shared UI (next section)
+* Publishing KMP libraries (Maven Central)
+* Build pipelines and CI/CD for KMP (macOS runners for iOS)
+* XCFrameworks, binary size and build-time optimization
+* Gradual adoption in existing native apps
 
 ---
 
-### 10) 🛰️ State Management (Advanced)
+### Compose Multiplatform (CMP)
 
-Goal: Manage complex app state and separate logic from UI.
+Goal: Build UIs for Android, iOS, desktop and web with one Kotlin codebase, powered by the Jetpack Compose model.
 
-* Provider, Riverpod, or Bloc/Cubit
-* Dependency injection (GetIt, injectable)
-* Architecture patterns (MVVM, Clean)
+**Prerequisites**: Kotlin, Jetpack Compose, KMP basics.
+
+#### 1) 🧠 Understand CMP
+
+* What CMP is and how it relates to KMP (**KMP shares logic. CMP shares UI on top of KMP.**)
+* Supported targets: Android, iOS, desktop (JVM), web (Wasm). Check the official docs for each target's current stability level.
+* Differences from Jetpack Compose (some Android-only APIs are unavailable in common code)
+
+#### 2) ⚙️ Setup
+
+* KMP plugin, Compose Multiplatform Gradle plugin and Compose compiler plugin
+* Generate a project with the KMP wizard and verify Android, iOS and desktop builds
+
+#### 3) 🗂️ Project Structure
+
+* `composeApp`: shared UI and logic (`commonMain`) plus platform source sets
+* `iosApp`: thin Xcode host app
+* `shared` (optional): non-UI shared code
+* Entry points per platform: `MainActivity`, `main()` for desktop, `MainViewController` for iOS, `ComposeViewport` for web
+
+#### 4) 🎨 Shared UI
+
+* Material 3 in common code, theming, adaptive layouts
+* **Resources library** (strings, images, fonts) in common code
+* Navigation (Navigation Compose for KMP, Voyager, Decompose or Navigation 3)
+* ViewModel and lifecycle in common code
+* Previews, animations, gestures, text input and IME behavior per platform
+
+#### 5) 🔗 Data and Business Logic Integration
+
+* Wiring Koin, Ktor, Room/SQLDelight and DataStore into shared UI
+* State holders and UDF with `StateFlow`
+
+#### 6) 🎯 Target-Specific Customization
+
+* `expect`/`actual` composables, native views interop (`UIKitView`, `SwingPanel`, `AndroidView`)
+* Platform look and feel, safe areas, back gestures, window insets
+* Accessibility per platform
+
+#### 7) 🚢 Deploy and Optimize
+
+* Packaging: AAB, iOS archive, desktop installers (`jpackage`), web bundles
+* Startup time, binary size, memory, rendering performance
+* CI/CD for multiple targets
 
 ---
 
-### 11) ✂️ Animations & Transitions
+### React Native
 
-Goal: Add smooth, interactive animations to elevate UX.
+Goal: Build native iOS and Android apps with JavaScript/TypeScript and React.
 
-* Implicit/explicit animations, Tween, AnimationController
-* Hero animations, AnimatedBuilder
-* Lottie and Rive integrations
+**Prerequisites**: JavaScript or TypeScript, plus basic React.
+
+#### 1) ⚙️ Setup
+
+* Node.js (LTS), a package manager (npm, pnpm or yarn)
+* **Expo** (the recommended framework for new projects), Android Studio, Xcode
+* Development builds vs Expo Go, running on emulators and real devices
+* React Native DevTools, Metro bundler, Fast Refresh
+
+#### 2) 🧠 JavaScript and TypeScript Foundations
+
+* ES6+: modules, destructuring, spread, `async`/`await`, Promises
+* **TypeScript**: types, interfaces, generics, strict mode
+* npm packages, `package.json`, linting (ESLint) and formatting (Prettier)
+
+#### 3) ⚛️ React Fundamentals
+
+* Components, JSX, props, state
+* Hooks: `useState`, `useEffect`, `useMemo`, `useCallback`, `useRef`, custom hooks
+* Context, lifting state up, composition over inheritance
+
+#### 4) 🧱 Core Components and Styling
+
+* `View`, `Text`, `Image`, `ScrollView`, `FlatList` / FlashList, `Pressable`, `TextInput`
+* `StyleSheet`, Flexbox layout, responsive design, safe areas
+* Platform differences (`Platform.select`), dark mode, theming
+* NativeWind or other styling libraries *(optional)*
+
+#### 5) 🧭 Navigation
+
+* **Expo Router** (file-based) or **React Navigation**
+* Stacks, tabs, drawers, modals
+* Deep linking and universal links, auth flows
+
+#### 6) 📡 State and Data
+
+* Local state vs server state
+* Zustand or Redux Toolkit for client state
+* **TanStack Query** for fetching, caching and sync
+* `fetch` or axios, schema validation with Zod
+
+#### 7) 📀 Storage and Persistence
+
+* MMKV or AsyncStorage for key-value data
+* `expo-sqlite` for relational data, WatermelonDB *(optional)*
+* `expo-secure-store` / Keychain for tokens
+
+#### 8) 📸 Native Features
+
+* Camera, image picker, location, maps
+* Push notifications (Expo Notifications, FCM, APNs)
+* Biometrics, file system, sensors
+* Permissions UX
+
+#### 9) ✂️ Animations and Gestures
+
+* **Reanimated** and **Gesture Handler**
+* Layout animations, shared transitions
+* Skia for custom graphics *(optional)*
+
+#### 10) 🏗️ Architecture and the New Architecture
+
+* Feature-based folder structure, separation of UI, state and data
+* **New Architecture**: Fabric renderer, TurboModules, JSI
+* Hermes JavaScript engine
+* Dependency boundaries and a typed API layer
+
+#### 11) 🔌 Native Modules and Config
+
+* Expo Modules API, TurboModules
+* Config plugins and `expo prebuild`
+* Writing small native code in Kotlin/Swift when a library doesn't exist
+
+#### 12) 🧪 Testing
+
+* Jest and React Native Testing Library
+* End-to-end tests with Maestro or Detox
+* Mocking network and native modules
+
+#### 13) 🫁 Performance and Quality
+
+* Avoid unnecessary re-renders, memoization, list virtualization
+* React Compiler *(where supported)*
+* Profiling with React DevTools and platform profilers
+* Bundle size, startup time, ESLint + TypeScript in CI
+
+#### 14) 🛒 Build, Release and CI/CD
+
+* **EAS Build**, **EAS Submit**, **EAS Update** (over-the-air updates)
+* App signing, store submission, versioning
+* GitHub Actions, Fastlane *(optional)*
+
+#### 15) 🔭 Monitoring and Security
+
+* Sentry, Crashlytics, analytics
+* Secure storage, certificate pinning (know the trade-offs), no secrets in the JS bundle
+* Dependency updates and vulnerability scanning
 
 ---
 
-### 12) 📜 Forms & Validation
+### .NET MAUI
 
-Goal: Build forms that handle input cleanly and validate correctly.
+Goal: Build native Android, iOS, macOS and Windows apps from one C# / .NET codebase.
 
-* Form widgets, TextFields, controllers
-* Input validation (manual or using flutter_form_builder)
+**Prerequisites**: C# basics. Note that building for iOS and macOS requires a Mac (or a networked Mac build host), and Windows apps are built on Windows. Xamarin.Forms reached end of support in May 2024, so new projects should use MAUI.
+
+#### 1) ⚙️ Setup
+
+* .NET SDK and the MAUI workload (`dotnet workload install maui`)
+* **Visual Studio** on Windows, or **VS Code** with the .NET MAUI and C# Dev Kit extensions
+* Android SDK and emulator, Xcode for iOS
+* Hot Reload, device and emulator debugging
+
+#### 2) 🧠 C# and .NET Foundations
+
+* C# syntax, OOP, records, generics, LINQ
+* `async`/`await`, `Task`, nullable reference types
+* Dependency injection with `Microsoft.Extensions.DependencyInjection`
+* NuGet packages and project files
+
+#### 3) 🗂️ Project Structure
+
+* Single-project structure, `Platforms/` folder, `MauiProgram.cs`
+* Resources: fonts, images, app icon and splash screen
+* App lifecycle and platform-specific entry points
+
+#### 4) 🎨 UI with XAML
+
+* XAML basics, layouts (`Grid`, `VerticalStackLayout`, `HorizontalStackLayout`, `FlexLayout`)
+* Controls: `Label`, `Button`, `Entry`, `CollectionView`, `Image`
+* Styles, resource dictionaries, themes and dark mode
+* C# Markup and the .NET MAUI Community Toolkit *(optional)*
+* Responsive and adaptive layouts, `OnPlatform` / `OnIdiom`
+
+#### 5) 🧭 Navigation
+
+* **Shell** navigation, routes, query parameters
+* Modal pages, tabs, flyout
+* Deep linking
+
+#### 6) 🔗 MVVM and Data Binding
+
+* Binding, `INotifyPropertyChanged`, commands
+* **CommunityToolkit.Mvvm** (source generators)
+* Converters, behaviors, validation
+
+#### 7) 🛜 Networking and Data
+
+* `HttpClient`, `System.Text.Json`, Refit *(optional)*
+* SQLite (`sqlite-net`) or EF Core
+* `Preferences` and `SecureStorage`
+* Offline-first design and sync
+
+#### 8) 📱 Device Features
+
+* **MAUI Essentials**: connectivity, geolocation, sensors, share, clipboard, file picker, media picker
+* Permissions, local and push notifications (Firebase / APNs)
+* Biometrics and maps via platform APIs or plugins
+
+#### 9) 🔌 Platform-Specific Code
+
+* Partial classes and conditional compilation
+* **Handlers** and handler customization
+* Native library bindings
+* Blazor Hybrid for sharing web UI *(optional)*
+
+#### 10) 🧪 Testing
+
+* xUnit or NUnit for logic, mocking with Moq or NSubstitute
+* UI testing with Appium
+
+#### 11) 🫁 Performance and Quality
+
+* Profiling with `dotnet-trace` and platform profilers
+* Startup time, trimming, AOT compilation, app size
+* Analyzers, code style, nullable warnings as errors
+
+#### 12) 🛒 Build, Release and CI/CD
+
+* Signing for Android and iOS, publishing to Google Play and the App Store
+* GitHub Actions or Azure DevOps pipelines (macOS runners for iOS)
+* Versioning and release automation
+
+---
+
+### Flutter and Dart
+
+#### 1) ⚙️ Introduction and Setup
+
+Goal: Understand the ecosystem and run your first app.
+
+* What Flutter is, how it renders its own UI (widgets, Dart, **Impeller** rendering engine)
+* Install Flutter SDK, Android Studio or VS Code, emulator/simulator
+* `flutter doctor`, hot reload, DevTools
+
+#### 2) 🎯 Dart Programming Language
+
+Goal: Be comfortable writing Dart.
+
+* Variables, types, control flow, functions
+* Classes, inheritance, mixins, generics, extension methods
+* **Dart 3 features**: records, patterns, sealed classes, class modifiers
+* Null safety, `async`/`await`, Futures and Streams, isolates
+
+#### 3) ❄️ Project Structure
+
+Goal: Understand how projects are organized.
+
+* `lib/`, `pubspec.yaml`, assets, platform folders
+* Packages and dependencies (`flutter pub add`)
+* Flutter CLI: `run`, `build`, `analyze`, `test`
+* Flavors and environments
+
+#### 4) 💊 Widgets and Layouts
+
+Goal: Build UIs with the widget tree.
+
+* Stateless vs Stateful widgets, `BuildContext`
+* Core widgets: Container, Row, Column, Stack, ListView, GridView, Expanded
+* Constraints ("constraints go down, sizes go up"), alignment, padding, slivers
+
+#### 5) 🧭 Navigation and Routing
+
+Goal: Multi-screen apps with clean navigation.
+
+* **go_router** (recommended), nested navigation, deep links
+* Navigator 1.0 (`push`/`pop`) and named routes for basics
+* Passing data, route guards (auth redirects)
+
+#### 6) 📡 State Management (Basics)
+
+Goal: Understand how Flutter rebuilds UI.
+
+* `setState`, lifting state up, widget lifecycle (`initState`, `dispose`)
+* `InheritedWidget`, `ValueNotifier`, `ChangeNotifier`
+
+#### 7) 🎉 Styling and Theming
+
+Goal: Consistent, themed UIs.
+
+* Material 3 and Cupertino widgets
+* `ThemeData`, color schemes, dark mode, custom fonts
+* Reusable components and design tokens
+
+#### 8) 🛜 Networking and APIs
+
+Goal: Fetch and display real data.
+
+* `http` or `dio`
+* JSON parsing with `json_serializable`, `freezed` or `dart_mappable`
+* Error handling, loading states, `FutureBuilder` / `StreamBuilder`
+* Retrofit-style clients (`retrofit`, `chopper`) *(optional)*
+
+#### 9) 📀 Local Storage and Persistence
+
+Goal: Store data offline.
+
+* Key-value: `shared_preferences`, `flutter_secure_storage`
+* Databases: `drift`, `sqflite`, Isar or ObjectBox *(check maintenance status before choosing)*
+* Caching strategies and local data models
+
+#### 10) 🛰️ State Management (Advanced)
+
+Goal: Manage complex state and separate logic from UI.
+
+* **Riverpod** or **Bloc/Cubit** (pick one and learn it well), Provider *(legacy)*
+* Dependency injection (`get_it`, `injectable`, or Riverpod itself)
+* Architecture patterns: MVVM, Clean Architecture, repository pattern
+
+#### 11) ✂️ Animations and Transitions
+
+Goal: Smooth, meaningful motion.
+
+* Implicit and explicit animations, `Tween`, `AnimationController`
+* Hero animations, `AnimatedBuilder`
+* Lottie and Rive
+
+#### 12) 📜 Forms and Validation
+
+Goal: Handle user input cleanly.
+
+* `Form`, `TextFormField`, controllers, validators
+* `flutter_form_builder` *(optional)*
 * Keyboard handling and focus management
 
----
+#### 13) ⛅ Firebase and Cloud Integration
 
-### 13) ⛅ Firebase & Cloud Integration
+Goal: Backend services for real apps.
 
-Goal: Integrate backend services using Firebase for real-world functionality.
+* FlutterFire setup (`flutterfire configure`)
+* Auth (email, Google, Apple), Firestore CRUD and streams, Storage
+* Crashlytics, Analytics, Remote Config
+* Alternative: Supabase
 
-* Firebase setup (Auth, Firestore, Storage)
-* Authentication (email, Google, Apple)
-* Firestore CRUD & Streams
+#### 14) 🎰 Notifications and Background Tasks
 
----
+Goal: Real-time updates and background work.
 
-### 14) 🎰 Notifications & Background Tasks
+* `firebase_messaging`, `flutter_local_notifications`
+* `workmanager` and platform background limits
+* App lifecycle states
 
-Goal: Implement real-time updates and background operations.
+#### 15) 🧹 App Architecture and Clean Code
 
-* Push notifications: firebase_messaging, flutter_local_notifications
-* Background processing: workmanager, android_alarm_manager_plus
-* Handling app lifecycle states
+Goal: Maintainable, scalable code.
 
----
+* Feature-first folder structure, domain/data/presentation layers
+* Repositories, use cases, entities
+* Error and exception handling patterns (`Result`-style types)
 
-### 15) 🧹 App Architecture & Clean Code
+#### 16) 📴 Offline-First and Sync
 
-Goal: Write maintainable, scalable Flutter code like a professional engineer.
+Goal: Apps that work online and offline.
 
-* Folder structure (feature-based, domain/data/presentation layers)
-* Use Cases, Repositories, Entities
-* Error & exception handling patterns
+* Local DB + remote API
+* Sync conflicts, queued offline actions and retries
 
----
+#### 17) 👘 Advanced UI and Custom Rendering
 
-### 16) 📴 Offline-First & Sync
+Goal: Custom, high-performance UI.
 
-Goal: Create robust apps that work seamlessly offline and online.
+* `CustomPainter`, fragment shaders, `RepaintBoundary`
+* Custom render objects and slivers
+* Performance: `const` widgets, rebuild minimization, DevTools performance view
 
-* Combine local DB + remote API
-* Handle sync conflicts
-* Queue offline actions and retry on connection restore
+#### 18) 🍄 Native Platform Integration
 
----
+Goal: Extend Flutter with native features.
 
-### 17) 👘 Advanced UI & Custom Rendering
+* Platform channels, **Pigeon** for type-safe channels
+* Embedding native views, FFI (C/C++ and `ffigen`/`jnigen`)
+* Add-to-app (embedding Flutter into native apps) *(optional)*
 
-Goal: Build unique, high-performance custom UI elements.
+#### 19) 🧪 Testing and QA
 
-* CustomPainter, shaders, RepaintBoundary
-* Custom widgets & render objects
-* Performance optimization (const widgets, rebuilds, composition)
+Goal: Automated quality.
 
----
-
-### 18) 🍄‍🟫 Native Platform Integration
-
-Goal: Extend Flutter with platform-specific native features.
-
-* Platform channels (Android/iOS)
-* Integrate native SDKs (camera, Bluetooth, sensors)
-* FFI (C/C++ integration)
-
----
-
-### 19) 🧪 Testing & QA
-
-Goal: Ensure app quality with automated testing and continuous integration.
-
-* Unit, widget, and integration tests
-* Mocking with mockito or mocktail
-* Golden tests for UI
+* Unit, widget and integration tests
+* `mocktail` / `mockito`, golden tests
 * CI testing (GitHub Actions, Codemagic)
 
----
+#### 20) 🍜 CI/CD and Deployment
 
-### 20) 🍜 CI/CD & Deployment
+Goal: Automate builds and releases.
 
-Goal: Automate builds and successfully release production apps.
+* Flavors (dev, staging, prod)
+* Fastlane, Codemagic or Bitrise
+* App signing, Play Store and App Store publishing
 
-* Build variants (dev, prod, staging)
-* CI/CD pipelines (Fastlane, Codemagic, Bitrise)
-* App signing, Play Store & App Store publishing
+#### 21) 🪖 Performance, Security and Analytics
 
----
+Goal: Fast, secure, observable apps.
 
-### 21) 🪖 Performance, Security & Analytics
+* DevTools: CPU, memory, jank, rebuild tracking, Impeller diagnostics
+* Secure storage, code obfuscation, certificate pinning
+* Analytics (Firebase Analytics, Mixpanel, PostHog), Crashlytics/Sentry
 
-Goal: Deliver secure, optimized apps with insights into user behavior.
+#### 22) 📎 Modularization and Monorepos
 
-* Flutter DevTools: profiling CPU, memory, jank
-* Secure storage, obfuscation, certificate pinning
-* Analytics (Firebase Analytics, Mixpanel)
+Goal: Scale to larger teams.
 
----
+* Splitting code into packages (Dart workspaces / pub workspaces)
+* **melos** for monorepo management
+* Dependency and version management
 
-### 22) 📎 Modularization & Monorepo
+#### 23) 🕸️ Flutter on Web and Desktop
 
-Goal: Scale your Flutter projects for big teams and enterprise codebases.
+Goal: One codebase, multiple targets.
 
-* Splitting code into packages/modules
-* Managing large apps with melos
-* Version control & dependency management
+* Flutter Web: responsive layouts, WebAssembly support, limitations (SEO, initial load)
+* Desktop: Windows, macOS, Linux
+* Adaptive and platform-specific UX
 
----
+#### 24) 🚂 Flutter Internals
 
-### 23) 🕸️ Flutter for Other Platforms
+Goal: Understand how Flutter draws your app.
 
-Goal: Build apps that run across mobile, web, and desktop from one codebase.
+* Widget, Element and RenderObject trees
+* Rendering pipeline, layers, **Impeller** (Skia is the older engine)
+* Frame scheduling and shader compilation
 
-* Flutter Web: responsive layouts, limitations
-* Flutter Desktop (Windows, macOS, Linux)
-* Adaptive design and platform-specific UX
+#### 25) 📦 Plugin and Package Development
 
----
+Goal: Build and share packages.
 
-### 24) 🚂 Advanced Flutter Engine Concepts
+* `flutter create --template=plugin`
+* Federated plugins, platform channels / Pigeon
+* Publishing to pub.dev with docs and examples
 
-Goal: Understand how Flutter draws your app and how to optimize it deeply.
+#### 26) 🎈 Accessibility and Internationalization
 
-* Flutter rendering pipeline
-* Skia graphics engine overview
-* Frame rendering, layers, shaders
+Goal: Usable by everyone, everywhere.
 
----
+* Semantics, TalkBack, VoiceOver
+* `flutter_localizations`, `intl`, ARB files
+* RTL support
 
-### 25) 📦 Plugin & Package Development
+#### 27) 🫀 Design Systems and UI Libraries
 
-Goal: Build and share custom packages for the Flutter community.
+Goal: Consistent UI at scale.
 
-* Create a plugin (flutter create --template=plugin)
-* Platform channels, native APIs
-* Publish to pub.dev with documentation & examples
+* Reusable components, theme extensions, design tokens
+* Material 3, Cupertino, community UI kits
 
----
+#### 28) 🫁 Maintenance and Versioning
 
-### 26) 🎈 Accessibility & Internationalization
+Goal: Keep apps healthy long-term.
 
-Goal: Make apps usable for everyone, globally.
+* Versioning, changelogs, migrations, Flutter upgrade strategy
+* Feature flags, remote config, backward compatibility
 
-* Semantics, screen readers (TalkBack, VoiceOver)
-* intl package, localization, multiple languages
-* RTL (Right-to-Left) support
+#### 29) 🛹 Expert Level: Contribute and Innovate
 
----
+Goal: Become a recognized expert.
 
-### 27) 🫀 Design Systems & UI Libraries
-
-Goal: Build consistent, scalable UI systems for large apps.
-
-* Implement reusable components
-* Use UI libraries (FlutterFlow, Material 3 widgets, Tailwind-like styling)
-* Maintain consistency with Design Tokens
+* Contribute to the Flutter SDK or popular packages
+* Build open-source tools
+* Follow the Flutter and Dart roadmaps and engine changes
 
 ---
 
-### 28) 🫁 Maintenance & Versioning
+## 🔮 AI for Mobile
 
-Goal: Keep apps stable, upgradable, and maintainable long-term.
+Goal: Add useful AI features responsibly, and use AI tools to learn faster without skipping the fundamentals.
 
-* App versioning, changelogs, migrations
-* Feature flags, remote config
-* Handling backward compatibility
-
----
-
-### 29) 🛹 Expert Level — Contribute & Innovate
-
-Goal: Become a recognized Flutter expert and contributor to the ecosystem.
-
-Contribute to Flutter SDK or packages
-Build open-source tools or libraries
-Experiment with new Flutter frameworks (e.g., Impeller engine)
+* **On-device ML**: ML Kit, LiteRT (formerly TensorFlow Lite), Core ML, Vision
+* **On-device LLMs**: Gemini Nano (Android), Foundation Models framework (Apple platforms)
+* **Cloud AI**: calling model APIs through your own backend or Firebase AI Logic, never with API keys embedded in the app
+* **Product basics**: streaming responses in the UI, loading and error states, rate limits, cost, privacy
+* **AI coding assistants**: use them for boilerplate, explanations and reviews. Read and understand generated code, write tests, and verify against official docs.
+* **Prompt and context hygiene**: never paste secrets, keys or private user data into tools
 
 ---
 
-## 📱 Portfolio
+## 🌿 Version Control
 
-Goal: Build real, concept-driven projects that strengthen your understanding of mobile software engineering, no matter
-which language or framework you use — Kotlin, Swift, or Flutter.
+Goal: Master Git and GitHub for professional mobile workflows: collaboration, versioning, code reviews and CI.
+
+### 1. Introduction to Version Control
+
+* What version control is, local vs remote repositories, centralized vs distributed
+* Git vs GitHub vs GitLab vs Bitbucket
+* Install and configure Git (name, email, SSH key or credential manager)
+
+### 2. Git Basics
+
+* `git init`, staging, committing, `.gitignore`
+* History: `git log`, `git diff`, `git show`
+* Undoing changes: `restore`, `reset`, `revert`
+* File operations: `add`, `rm`, `mv`
+
+### 3. Remote Repositories
+
+* Create a GitHub repository, `git remote add origin`
+* Push, pull, fetch, clone
+* Resolve merge conflicts
+
+### 4. Branching and Merging
+
+* Create, switch and delete branches (`git switch`)
+* Merge vs rebase, `git stash`
+* Strategies: feature branches, trunk-based development, Git Flow
+
+### 5. Collaboration and Team Workflow
+
+* Forking, pull requests, code reviews
+* Branch protection, required checks
+* Issues, Discussions, Projects, labels, CODEOWNERS
+
+### 6. Advanced Git
+
+* Tags and releases
+* Cherry-pick, `reflog`, interactive rebase
+* Submodules, Git hooks, Git LFS
+* Bisect to find regressions
+
+### 7. CI/CD Integration
+
+* GitHub Actions workflows for Android, iOS and Flutter
+* Automating tests, builds and store/TestFlight deployment
+* Secrets and environment variables, build caching
+
+### 8. Security and Best Practices
+
+* Never commit secrets (use secret scanning and CI secrets)
+* Personal access tokens, SSH keys, signed commits
+* License file and a good README
+* Conventional Commits
+
+### 9. GitHub Power Features
+
+* GitHub Projects, Pages, Packages, Wiki
+* GitHub CLI (`gh`)
+* Dependabot and code scanning
+
+### 10. Real-World Practice
+
+* Use Git inside Android Studio, Xcode and VS Code
+* Contribute to an open-source project
+* Automate versioning and releases
 
 ---
 
-### 1️⃣ Foundation Level — Core App Building
+## 🧩 Cloud and Backend
 
-🎯 Focus: Master UI, logic, and state management
+Goal: Understand the services your app talks to.
 
-* 🧮 Calculator App → UI basics, input handling, and functions
-* 📝 Notes App → CRUD operations, local data storage (SQLite, Room, CoreData, Hive)
-* 🌤️ Weather App → Networking + API calls + JSON parsing
-* 🔔 Reminder App → Background tasks + notifications
-
-🧩 Concepts learned:
-UI layout design • Input handling • Local storage • REST APIs • State & lifecycle
-
----
-
-### 2️⃣ Intermediate Level — Data & Architecture
-
-🎯 Focus: Write cleaner, scalable, and testable apps
-
-* 💬 Chat App → Real-time database or WebSockets
-* 💰 Expense Tracker → MVVM / MVC architecture + local caching
-* 📸 Media Gallery App → Permissions + system intents + data management
-
-🧩 Concepts learned:
-Architectural patterns • Networking • Data binding • Caching • Reactive updates
+* **Backend-as-a-Service**: Firebase, Supabase, Appwrite
+* **Cloud platforms**: AWS (Amplify, Cognito, S3, Lambda), Google Cloud, Azure. Learn one well.
+* **Authentication**: OAuth 2.0 / OpenID Connect, JWT, passkeys, Sign in with Apple/Google
+* **API styles**: REST, GraphQL, gRPC
+* **Push notifications**: FCM and APNs flow end to end
+* **Storage and CDN**: file uploads, signed URLs, image optimization
+* **Serverless basics**: cloud functions for secrets, payments, webhooks
+* **Build a tiny backend**: Ktor, Node.js (Express/Fastify), or Vapor
+* **Operations basics**: environments, logging, monitoring, rate limits, backups
 
 ---
 
-### 3️⃣ Advanced Level — Real-World Engineering
+## 💼 Projects and Portfolio
 
-🎯 Focus: Apply software engineering principles
+Goal: Learn by building. Ship each project with a clean README, screenshots and a short demo video.
 
-* ☁️ Cloud Notes App → Connect with Firebase, AWS, or GCP backend
-* 🧠 AI-Powered App → Use APIs like ML Kit, TensorFlow Lite, or CoreML
-* 🛒 E-Commerce Demo App → Multi-module design + testing + clean architecture
+### 1️⃣ Foundation Level: Core App Building
 
-🧩 Concepts learned:
-Clean code • Modularization • Testing • Dependency injection • Security • Cloud services
+🎯 Focus: UI, logic and state management
 
----
+* 🧮 **Calculator App**: UI basics, input handling, functions
+* 📝 **Notes App**: CRUD, local storage (Room, SwiftData, Drift/Hive)
+* 🌤️ **Weather App**: networking, API calls, JSON parsing
+* 🔔 **Reminder App**: background tasks and notifications
+
+🧩 *Concepts*: UI layout, input handling, local storage, REST APIs, state and lifecycle
+
+### 2️⃣ Intermediate Level: Data and Architecture
+
+🎯 Focus: cleaner, scalable, testable apps
+
+* 💬 **Chat App**: real-time database or WebSockets
+* 💰 **Expense Tracker**: MVVM, local caching, charts
+* 📸 **Media Gallery App**: permissions, Photo Picker, system intents, data management
+
+🧩 *Concepts*: architecture patterns, networking, caching, reactive updates
+
+### 3️⃣ Advanced Level: Real-World Engineering
+
+🎯 Focus: apply software engineering principles
+
+* ☁️ **Cloud Notes App**: Firebase, Supabase, AWS or GCP backend with sync
+* 🧠 **AI-Powered App**: ML Kit, Core ML or an LLM API through your backend
+* 🛒 **E-Commerce Demo App**: multi-module design, testing, clean architecture, payments sandbox
+
+🧩 *Concepts*: clean code, modularization, testing, dependency injection, security, cloud services
 
 ### 4️⃣ Cross-Platform Thinking
 
-🎯 Focus: Learn shared logic and reusable patterns across ecosystems
+🎯 Focus: shared logic and reusable patterns
 
-* 🔄 Kotlin Multiplatform App → Shared data + platform UI
-* 🪶 Flutter Multi-Device App → Consistent UI on Android/iOS/Web
-* 🍏 SwiftUI Project → Declarative UI + reactive state
+* 🔄 **Kotlin Multiplatform App**: shared data layer + native UI
+* 🪶 **React Native, .NET MAUI, Compose Multiplatform or Flutter App**: one UI codebase on Android and iOS (and desktop/web where supported)
+* 🍏 **SwiftUI Project**: declarative UI and modern Swift concurrency
 
-🧩 Concepts learned:
-Code sharing • UI abstraction • Platform integration • Multiplatform mindset
+🧩 *Concepts*: code sharing, UI abstraction, platform integration
 
----
+### 5️⃣ Professional Branding and Growth
 
-### 5️⃣ Professional Branding & Growth
+🎯 Focus: show your identity as a mobile engineer
 
-🎯 Focus: Showcase your identity as a mobile software engineer
+* 🌍 Build a portfolio site (GitHub Pages, Notion or your own domain)
+* 📱 Share projects with clean READMEs, screenshots and short videos
+* 🚀 Publish at least one real app to the Play Store or App Store
+* 🧾 Write mini case studies: What problem did I solve? What trade-offs did I make? What did I learn?
+* 🌟 Contribute to open source (Kotlin, Swift, React Native, .NET MAUI or Flutter repositories)
+* 🤝 Share what you learn: blog posts, talks, community answers
 
-* 🌍 Build a portfolio website (GitHub Pages or Notion)
-* 📱 Share your projects with clean READMEs, screenshots, and short videos
-* 🧾 Write mini case studies: What problem did I solve? What did I learn?
-* 🌟 Contribute to open-source (Kotlin, Flutter, or Swift repos)
-
-🧩 Concepts learned:
-Communication • Documentation • Open-source collaboration • Developer branding
+🧩 *Concepts*: communication, documentation, open-source collaboration, developer branding
 
 ---
 
-## 💻 Software Engineering
+## 🤝 Contributing
 
-### 🧭 1. Foundations of Software Engineering
+Contributions are welcome! You can help by:
 
-These are the core principles every engineer must know before diving into any specific tech stack.
+* Fixing outdated tools, links or typos
+* Suggesting better learning resources (prefer official docs and free material)
+* Opening an issue for topics that are missing or unclear
 
-📘 Key Concepts:
-
-* What is Software Engineering
-* Software lifecycle, development vs engineering
-* SDLC (Software Development Life Cycle)
-* Software Process Models
-* Waterfall, Agile, Scrum, Kanban, Spiral, DevOps cycle
-* Software Requirements Engineering
-* Functional & Non-functional requirements
-* User stories, use cases, acceptance criteria
-* Software Design Principles
-* Modularity, Abstraction, Reusability, Scalability, Maintainability
-* Documentation
-* UML Diagrams (Class, Sequence, Activity, Component)
-* System design documents, SRS (Software Requirement Specification)
-
-🎯 Goal: Understand how real-world software projects are planned, built, and maintained.
+Please keep entries short, practical and tied to a clear goal. Open a pull request with a short description of what changed and why.
 
 ---
 
-### 🧩 2. Programming Foundations
-
-Engineers must deeply understand how code works across languages.
-
-📘 Key Concepts:
-
-* Data Types, Variables, Operators
-* Control Structures (loops, conditionals)
-* Functions & Recursion
-* Object-Oriented Programming (OOP)
-* Classes, Objects, Inheritance, Polymorphism, Encapsulation
-* Functional Programming
-* Pure functions, Immutability, Higher-order functions
-* Exception Handling
-* Memory management (stack, heap, GC)
-* Compilation & runtime
-
-🎯 Goal: Write clean, efficient, and language-agnostic code.
-
----
-
-### ⚙️ 3. Software Design & Architecture
-
-This is where you learn to design systems that scale and last.
-
-📘 Key Concepts:
-
-* Design Patterns:
-    * Creational: Singleton, Factory, Builder
-    * Structural: Adapter, Facade, Decorator
-    * Behavioral: Observer, Strategy, Command
-* Architectural Patterns
-    * MVC, MVP, MVVM, MVI
-    * Clean Architecture, Hexagonal, Layered
-    * Microservices, Serverless, Modularization
-* SOLID Principles
-* DRY, KISS, YAGNI principles
-* Dependency Injection
-* Code Maintainability & Modularity
-* API Design & Versioning
-* System Boundaries & Integration
-* Code Quality:
-    * Clean Code principles (naming, readability, simplicity)
-    * Code Smells & Refactoring
-* Modularization & Separation of Concerns
-* Code Review & Pair Programming
-
-🎯 Goal: Build software that’s extensible, maintainable, and easy to scale.
-
----
-
-### 📦 4. Data Structures & Algorithms (DSA)
-
-Even mobile engineers need to know this — for performance and problem-solving.
-
-📘 Key Concepts:
-
-* Data Structures
-    * Arrays, Linked Lists, Stacks, Queues
-    * Trees, Graphs, Hash Tables, Heaps
-* Algorithms
-    * Sorting (QuickSort, MergeSort)
-    * Searching (Binary Search, DFS, BFS)
-    * Dynamic Programming
-    * Greedy algorithms
-* Complexity Analysis
-    * Big O, Big Ω, Big Θ
-* Space-Time Optimization
-
-🎯 Goal: Build efficient apps and understand how performance scales.
-
----
-
-### ☁️ 5. Backend & Cloud Concepts
-
-Once you master app development, the next big step understanding how your app communicates with servers, databases, and
-the cloud.
-
-📘 Key Concepts:
-
-* APIs
-    * REST, GraphQL, gRPC
-    * Request lifecycle, CORS, authentication
-* Databases
-    * SQL (PostgreSQL, MySQL)
-    * NoSQL (MongoDB, Firebase)
-    * ORM, indexing, transactions
-* Authentication & Security
-    * JWT, OAuth2, Tokens, Encryption
-* Server & Cloud
-    * AWS, GCP, Azure
-    * CI/CD, Containers (Docker), Kubernetes
-* Caching & Performance
-    * Redis, CDN, Load Balancing
-
-🎯 Goal: Design and connect mobile apps with efficient, secure backends.
-
----
-
-### 📱 6. Mobile Engineering Concepts
-
-Even though this is your specialty, it’s still part of software engineering.
-
-📘 Key Concepts:
-
-* App Architecture (MVVM, MVI)
-* UI Systems (Compose, SwiftUI, Flutter Widgets)
-* State Management
-* Networking
-* Offline-first patterns
-* App Security
-* Performance optimization
-* CI/CD for mobile
-* Analytics, monitoring, crash reporting
-
-🎯 Goal: Deliver professional-grade apps integrated into full software systems.
-
----
-
-### 🧠 7. System Design & Scalability
-
-This is a major leap — learning how large-scale systems work together.
-
-📘 Key Concepts:
-
-* System Design Basics
-    * Clients, servers, load balancers, databases
-    * Caching, queues, CDNs, APIs
-* Scalability
-    * Horizontal vs Vertical scaling
-    * Sharding, replication
-* High Availability
-    * Failover, redundancy, consistency
-* Distributed Systems
-    * CAP Theorem, eventual consistency
-* Messaging Systems
-    * Kafka, RabbitMQ, Pub/Sub
-* Monitoring & Observability
-    * Logging, metrics, tracing (Grafana, Prometheus)
-
-🎯 Goal: Architect systems used by millions.
-
----
-
-### 🔐 8. Software Security
-
-Security is every engineer’s responsibility.
-
-📘 Key Concepts:
-
-* Authentication vs Authorization
-* HTTPS, SSL/TLS
-* Data Encryption & Hashing
-* Secure Coding Practices (avoid SQL injection, XSS)
-* OWASP Top 10
-* Secure API design
-* Penetration testing basics
-
-🎯 Goal: Build software that protects users and data.
-
----
-
-### 🧰 9. DevOps & Automation
-
-Bridges development and deployment — vital for senior engineers.
-
-📘 Key Concepts:
-
-* CI/CD Pipelines (GitHub Actions, Jenkins)
-* Docker & Containerization
-* Kubernetes (K8s)
-* Infrastructure as Code (Terraform)
-* Monitoring (Prometheus, Grafana)
-* Cloud Deployment (AWS/GCP)
-* Automation Scripts (Bash, Python)
-
-🎯 Goal: Make your apps deploy automatically, reliably, and safely.
-
----
-
-### 🧑‍💻 10. Software Project Management
-
-Engineers need to understand how software projects are managed.
-
-📘 Key Concepts:
-
-* Agile, Scrum, Kanban
-* Version Control (Git, branching strategies)
-* Issue tracking (Jira, Linear)
-* Documentation tools (Confluence, Notion)
-* Testing strategies (unit, integration, E2E)
-* Code review culture
-* Continuous improvement (retrospectives)
-
-🎯 Goal: Work effectively in real-world engineering teams.
-
----
-
-### 🧬 11. Emerging Concepts (2025 and beyond)
-
-Keep your skills future-proof.
-
-📘 Key Concepts:
-
-* AI & ML integration in mobile apps
-    * TensorFlow Lite, CoreML, ML Kit
-* Edge computing
-* IoT & Wearables
-* AR/VR frameworks
-* Blockchain & Web3 fundamentals
-* Sustainability in software design
-
-🎯 Goal: Stay on the frontier of innovation.
-
----
-
-### 🧱 12. Soft Skills of a Software Engineer
-
-Technical mastery means nothing without this part.
-
-📘 Key Concepts:
-
-* Problem-solving & critical thinking
-* Communication & teamwork
-* Time management
-* Writing clean, documented code
-* Code review mindset
-* Continuous learning & curiosity
-* Mentoring & technical leadership
-
-🎯 Goal: Become a respected engineer that people trust to build, lead, and teach.
-
----
-
-## Version Control
-
-🎯 Goal: To master Git and GitHub for professional mobile development workflows — including collaboration, versioning,
-code reviews, branching, and continuous integration.
-
----
-
-### 🩵 1. Introduction to Version Control
-
-🎯 Goal: Understand why version control matters and how it fits in modern software engineering.
-
-* What is Version Control
-* Local vs Remote Repositories
-* Centralized vs Distributed Systems
-* Git vs GitHub vs GitLab vs Bitbucket
-* Installing Git (Windows / macOS / Linux)
-* Configuring Git (username, email, SSH key)
-
----
-
-### 🪄 2. Git Basics
-
-🎯 Goal: Learn essential Git commands and concepts for local development.
-
-* Initializing a Repository (git init)
-* Staging and Committing Changes
-* Understanding .gitignore
-* Viewing History (git log, git diff)
-* Undoing Changes (reset, revert, checkout)
-* Basic File Tracking (add, rm, mv)
-
----
-
-### 🌐 3. Remote Repositories
-
-🎯 Goal: Connect local projects to GitHub and sync your work.
-
-* Creating a GitHub Repository
-* Connecting Local Repo (git remote add origin)
-* Pushing and Pulling Changes
-* Cloning Repositories
-* Syncing Updates (fetch, merge, pull)
-* Dealing with Merge Conflicts
-
----
-
-### 🌿 4. Branching & Merging
-
-🎯 Goal: Manage multiple features or fixes simultaneously.
-
-* Understanding Branches
-* Creating and Switching Branches
-* Merging Branches (merge, rebase)
-* Handling Merge Conflicts
-* Deleting Branches
-* Using git stash
-* Branching Strategies (Feature Branch, Git Flow, Trunk-Based)
-
----
-
-### 🧑‍💻 5. Collaboration & Team Workflow
-
-🎯 Goal: Learn professional collaboration practices.
-
-* Forking & Cloning Projects
-* Pull Requests (PRs)
-* Code Reviews
-* Protecting Branches
-* GitHub Issues & Discussions
-* Project Boards & Labels
-* Managing Contributors
-
----
-
-### 🧩 6. Advanced Git Concepts
-
-🎯 Goal: Go beyond basics to optimize your workflow.
-
-* Git Tags (for releases)
-* Cherry-Pick & Reflog
-* Rebase vs Merge (Deep Dive)
-* Resolving Complex Conflicts
-* Working with Submodules
-* Git Hooks (pre-commit, pre-push)
-* Large File Support (Git LFS)
-
----
-
-### ⚙️ 7. CI/CD Integration
-
-🎯 Goal: Automate builds, testing, and deployment.
-
-* What is CI/CD
-* GitHub Actions Overview
-* Automating Tests & Builds
-* Auto-Deploy (Firebase / Play Store / TestFlight)
-* Using Workflows for Android, iOS, Flutter
-* Secrets & Environment Variables
-* Monitoring Build Pipelines
-
----
-
-### 🛡️ 8. Security & Best Practices
-
-🎯 Goal: Keep your repositories safe and maintain code quality.
-
-* Using .gitignore properly
-* Managing Personal Access Tokens (PATs)
-* Handling Secrets (Don’t push API keys)
-* Signing Commits (GPG)
-* License Files and Readme.md
-* Clean Commit Messages (Conventional Commits)
-* Regularly Pulling & Rebase
-
----
-
-### 🧠 9. GitHub Power Features
-
-🎯 Goal: Use GitHub to its full potential.
-
-* GitHub Projects (Agile boards)
-* GitHub Pages (Docs / Portfolio hosting)
-* GitHub Packages
-* Discussions & Wiki
-* GitHub CLI
-* Dependabot & Security Scans
-
----
-
-### 🚀 10. Real-World Practice
-
-🎯 Goal: Apply everything to real development projects.
-
-* Use Git in Android Studio / Xcode / VS Code
-* Team Collaboration Simulations
-* Participate in Open Source Projects
-* Follow Git Best Practices on All Repos
-* Automate Versioning & Releases
-
----
-
-## Cloud Computing
-
-### 1) 🌩️ Cloud Foundations
-
-Goal: Provide on-demand access to computing resources over the internet — without needing to own or manage physical
-hardware.
-
-* Learn what Cloud Computing, IaaS, PaaS, and BaaS mean
-* Understand APIs. SDKs. authentication (OAuth2, tokens), and CI/CD basics
-* Learn how mobile apps talk to cloud backend (REST/GraphQL/gRCP)
-
----
-
-### 2) 🥩 Amazon Web Service (AWS)
-
-Goal: Build scalable, production-grade backends and analytics for mobile apps.
-
-* AWS Amplify → auth, APIs, storage, hosting
-* AWS Cognito → user authentication
-* AWS Lambda → serverless functions
-* DynamoDB / S3 → data and file storage
-* SNS → push notifications
-
----
-
-### 3) ☕ Google Cloud Platform (GCP)
-
-Goal: Integrate powerful Google services amd ML tools into apps.
-
-* Firebase → real-time DB, Auth, FCM, Analytics
-* Cloud Functions → custom backend logic
-* Cloud Run → deploy APIs easily
-* Cloud Storage / BigQuery → data management
-* ML kit / Vortex AI → AI for mobile
-
----
-
-### 4) 🍳 Microsoft Azure
-
-Goal: Enterprise-level app services and cross-platform integrations.
-
-* Azure App Service → backend APIs
-* Azure Notification Hubs → push notification
-* Azure Functions → serverless backend
-* Azure Cosmos DB → NoSQL database
-* Azure AD B2C → secure user login
-
----
-
-### 5) ✌️ Integrate & Optimize
-
-* Connect your mobile app (Kotlin, Flutter, Swift) to one or more clouds
-* Use CI/Cd with GitHub Actions, Azure DevOps, or Bitrise
-* Add monitoring (Crashlytics, App Center, CloudWatch)
-
----
-
-👨‍💻 Created and maintained by [Alireza](https://github.com/33Alireza) — mobile developer & open-source educator.
+👨‍💻 Created and maintained by [Alireza](https://github.com/33Alireza), mobile developer and open-source educator.
